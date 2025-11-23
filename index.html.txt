@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Love ❤️</title>
+    <style>
+        /* --- CSS goes here --- */
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #ffeef5;
+            color: #4d004d;
+        }
+
+        header {
+            background: #ffb3d9;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #4d004d;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 50px;
+            text-align: center;
+        }
+
+        .slider {
+            width: 60%;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            min-height: 120px;
+        }
+
+        .slide {
+            display: none;
+            font-size: 20px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        #canvas {
+            background: white;
+            border: 2px solid #ff80bf;
+            border-radius: 10px;
+        }
+
+        #stickerBoard {
+            margin-top: 20px;
+        }
+
+        .sticker {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #ffd6e7;
+            border-radius: 15px;
+            margin: 5px;
+            font-size: 18px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #gameArea {
+            width: 300px;
+            height: 300px;
+            margin: auto;
+            position: relative;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #ff80bf;
+        }
+
+        #heart {
+            font-size: 30px;
+            position: absolute;
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>For My Girlfriend ❤️</h1>
+        <nav>
+            <a href="#letters">Letters</a>
+            <a href="#draw">Draw</a>
+            <a href="#stickers">Stickers</a>
+            <a href="#surprise">Surprise</a>
+            <a href="#game">Play</a>
+        </nav>
+    </header>
+
+    <!-- LETTER SLIDES -->
+    <section id="letters">
+        <h2>Love Letters</h2>
+        <div class="slider">
+            <div class="slide active">Dear love, this is your first letter. You mean everything to me. 💕</div>
+            <div class="slide">Every day with you feels magical. ✨</div>
+            <div class="slide">I’m grateful for your smile, your heart, your laughter. 🌸</div>
+            <div class="slide">I love you endlessly. ❤️</div>
+        </div>
+        <button id="prev">◀</button>
+        <button id="next">▶</button>
+    </section>
+
+    <!-- DRAW TOGETHER -->
+    <section id="draw">
+        <h2>Draw & Color Together 🎨</h2>
+        <canvas id="canvas" width="600" height="400"></canvas>
+        <div class="tools">
+            <input type="color" id="colorPicker" />
+            <button id="clearCanvas">Clear</button>
+        </div>
+    </section>
+
+    <!-- STICKER MAKER -->
+    <section id="stickers">
+        <h2>Create Cute Stickers 💖</h2>
+        <input type="text" id="stickerText" placeholder="Write something cute..." />
+        <button id="makeSticker">Create Sticker</button>
+        <div id="stickerBoard"></div>
+    </section>
+
+    <!-- SURPRISE -->
+    <section id="surprise">
+        <h2>Your Surprise 🎁</h2>
+        <button id="openSurprise">Open</button>
+        <p id="surpriseMessage" class="hidden">
+            💗 You are my favorite person in the whole world. 💗  
+            Thank you for being you.
+        </p>
+    </section>
+
+    <!-- MINI GAME -->
+    <section id="game">
+        <h2>Catch the Hearts Game 💞</h2>
+        <div id="gameArea">
+            <div id="heart">💖</div>
+        </div>
+        <p>Score: <span id="score">0</span></p>
+    </section>
+
+    <footer>
+        <p>Made with love ❤️</p>
+    </footer>
+
+    <script>
+        /* --- JavaScript goes here --- */
+
+        /* LETTER SLIDER */
+        let slides = document.querySelectorAll(".slide");
+        let index = 0;
+
+        function showSlide(i) {
+            slides.forEach((s) => (s.classList.remove("active")));
+            slides[i].classList.add("active");
+        }
+
+        document.getElementById("next").onclick = () => {
+            index = (index + 1) % slides.length;
+            showSlide(index);
+        };
+
+        document.getElementById("prev").onclick = () => {
+            index = (index - 1 + slides.length) % slides.length;
+            showSlide(index);
+        };
+
+        /* DRAWING CANVAS */
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        let drawing = false;
+
+        canvas.addEventListener("mousedown", () => (drawing = true));
+        canvas.addEventListener("mouseup", () => (drawing = false));
+        canvas.addEventListener("mousemove", draw);
+
+        function draw(e) {
+            if (!drawing) return;
+            ctx.fillStyle = document.getElementById("colorPicker").value;
+            ctx.beginPath();
+            ctx.arc(e.offsetX, e.offsetY, 5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        document.getElementById("clearCanvas").onclick = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        };
+
+        /* STICKER MAKER */
+        document.getElementById("makeSticker").onclick = () => {
+            const text = document.getElementById("stickerText").value.trim();
+            if (text === "") return;
+
+            const sticker = document.createElement("div");
+            sticker.className = "sticker";
+            sticker.textContent = text;
+
+            document.getElementById("stickerBoard").appendChild(sticker);
+        };
+
+        /* SURPRISE */
+        document.getElementById("openSurprise").onclick = () => {
+            document.getElementById("surpriseMessage").classList.toggle("hidden");
+        };
+
+        /* MINI GAME */
+        let heart = document.getElementById("heart");
+        let score = 0;
+
+        heart.onclick = () => {
+            score++;
+            document.getElementById("score").textContent = score;
+
+            let x = Math.random() * 260;
+            let y = Math.random() * 260;
+
+            heart.style.left = x + "px";
+            heart.style.top = y + "px";
+        };
+    </script>
+</body>
+</html>
